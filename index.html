@@ -834,6 +834,9 @@ p{ margin:0; }
 .news-item:last-child{ border-bottom:1px solid var(--line-dark); }
 .news-item .date{ font-size:12.5px; letter-spacing:.06em; color:var(--gold); font-family:"Zen Kaku Gothic New","Noto Serif JP",serif; padding-top:2px; }
 .news-item .tag{ display:inline-block; font-size:10.5px; letter-spacing:.06em; color:var(--teal); border:1px solid var(--teal-light); padding:3px 10px; margin-bottom:12px; }
+.news-item .tag.tag-standfm{ color:var(--gold); border-color:var(--gold-light); }
+.news-item a.news-link{ display:block; }
+.news-item a.news-link:hover h4{ color: var(--gold); }
 .news-item h4{ font-size:16.5px; letter-spacing:.02em; }
 .news-item p{ margin-top:10px; font-size:13.5px; color:var(--ink-soft); }
 .news-empty{ padding:50px 0; text-align:center; color:var(--ink-soft); font-size:13.5px; border-top:1px solid var(--line-dark); }
@@ -1431,7 +1434,7 @@ p{ margin:0; }
 </section>
 <section class="section on-paper" id="news">
   <div class="container">
-    <div class="news-list">
+    <div class="news-list" id="newsList">
       <div class="news-item reveal">
         <div class="date">2026.08.20</div>
         <div>
@@ -1441,7 +1444,7 @@ p{ margin:0; }
         </div>
       </div>
     </div>
-    <p class="news-empty reveal reveal-d1">今後の更新をお楽しみに。新しいお知らせがあり次第、こちらに追加してまいります。</p>
+    <p class="news-empty reveal reveal-d1" id="newsEmpty" style="display:none;">今後の更新をお楽しみに。新しいお知らせがあり次第、こちらに追加してまいります。</p>
   </div>
 </section>
 <section class="section on-paper" id="info">
@@ -2024,6 +2027,86 @@ document.addEventListener('DOMContentLoaded', () => {
   } else { init(); }
 })();
 
+</script>
+
+<script>
+// Auto-populate "お知らせ" from note and stand.fm RSS feeds (via rss2json)
+(function () {
+  var FEEDS = [
+    { url: 'https://note.com/ktagu_wellness/rss', label: 'note', tagClass: 'tag-note' },
+    { url: 'https://stand.fm/rss/690df948bc35285f62017ca5', label: 'スタエフ', tagClass: 'tag-standfm' }
+  ];
+  var MAX_ITEMS = 6;
+
+  function stripHtml(html) {
+    var div = document.createElement('div');
+    div.innerHTML = html || '';
+    return (div.textContent || div.innerText || '').replace(/\s+/g, ' ').trim();
+  }
+
+  function truncate(text, len) {
+    if (text.length <= len) return text;
+    return text.slice(0, len).trim() + '…';
+  }
+
+  function formatDate(pubDate) {
+    var d = new Date(String(pubDate).replace(' ', 'T'));
+    if (isNaN(d.getTime())) return '';
+    var y = d.getFullYear();
+    var m = String(d.getMonth() + 1).padStart(2, '0');
+    var day = String(d.getDate()).padStart(2, '0');
+    return y + '.' + m + '.' + day;
+  }
+
+  function fetchFeed(feed) {
+    var api = 'https://api.rss2json.com/v1/api.json?rss_url=' + encodeURIComponent(feed.url);
+    return fetch(api)
+      .then(function (res) { return res.json(); })
+      .then(function (data) {
+        if (data.status !== 'ok' || !Array.isArray(data.items)) return [];
+        return data.items.map(function (item) {
+          return {
+            title: item.title || '',
+            link: item.link || '#',
+            pubDate: item.pubDate || '',
+            desc: stripHtml(item.description || item.content || ''),
+            label: feed.label,
+            tagClass: feed.tagClass
+          };
+        });
+      })
+      .catch(function () { return []; });
+  }
+
+  Promise.all(FEEDS.map(fetchFeed)).then(function (lists) {
+    var items = [].concat.apply([], lists);
+    if (!items.length) return;
+    items.sort(function (a, b) { return new Date(b.pubDate) - new Date(a.pubDate); });
+    items = items.slice(0, MAX_ITEMS);
+
+    var list = document.getElementById('newsList');
+    if (!list) return;
+    var frag = document.createDocumentFragment();
+    items.forEach(function (item) {
+      var row = document.createElement('div');
+      row.className = 'news-item';
+      row.innerHTML =
+        '<div class="date">' + formatDate(item.pubDate) + '</div>' +
+        '<div>' +
+          '<a class="news-link" href="' + item.link + '" target="_blank" rel="noopener">' +
+            '<span class="tag ' + item.tagClass + '">' + item.label + '</span>' +
+            '<h4>' + item.title.replace(/</g, '&lt;') + '</h4>' +
+            '<p>' + truncate(item.desc, 90).replace(/</g, '&lt;') + '</p>' +
+          '</a>' +
+        '</div>';
+      frag.appendChild(row);
+    });
+    list.insertBefore(frag, list.firstChild);
+
+    var empty = document.getElementById('newsEmpty');
+    if (empty) empty.style.display = 'none';
+  });
+})();
 </script>
 
 </body>
