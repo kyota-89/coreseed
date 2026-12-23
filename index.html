@@ -83,7 +83,7 @@ p{ margin:0; }
   display:inline-block;
 }
 .section{ padding: 120px 0; position:relative; }
-#business, .biz-detail, #philosophy, #results, #about, #news, #info{ scroll-margin-top: 90px; }
+#business, .biz-detail, #results, #about, #news, #info{ scroll-margin-top: 90px; }
 .section-tight{ padding: 88px 0; }
 .on-dark{ background: var(--navy-900); color: var(--cream); }
 .on-cream{ background: var(--cream); color: var(--ink); }
@@ -434,30 +434,6 @@ p{ margin:0; }
   line-height:1.5;
 }
 .page-hero .sub{ margin-top:22px; max-width:600px; color: var(--ink-soft); font-size:15px; }
-
-/* ==========================================================================
-   Mission strip
-   ========================================================================== */
-.mission{
-  background: var(--cream-2);
-  color: var(--ink);
-  padding: 90px 0;
-  text-align:center;
-  position:relative;
-  border-top:1px solid var(--line-dark);
-  border-bottom:1px solid var(--line-dark);
-}
-.mission .eyebrow{ justify-content:center; }
-.mission h2{
-  font-family:"Zen Kaku Gothic New","Noto Serif JP",serif;
-  font-size: clamp(22px,3vw,34px);
-  line-height:1.9;
-  margin-top:26px;
-  max-width: 820px;
-  margin-left:auto; margin-right:auto;
-}
-.mission h2 .mark{ color: var(--gold); }
-.mission h2 .mark2{ color: var(--teal); }
 
 /* ==========================================================================
    Intro / lead statement block
@@ -1232,7 +1208,6 @@ p{ margin:0; }
     </a>
     <nav class="main-nav">
       <a href="#" data-target="home" class="active" data-spy="home">ホーム</a>
-      <a href="#" data-target="home" data-anchor="philosophy" data-spy="philosophy">理念</a>
       <div class="nav-item" data-dropdown="business">
         <a href="#" data-target="business">事業内容</a>
         <span class="nav-caret" aria-hidden="true"><svg viewBox="0 0 10 6" fill="none"><path d="M1 1l4 4 4-4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
@@ -1257,7 +1232,6 @@ p{ margin:0; }
 
 <div class="mobile-nav">
   <a href="#" data-target="home" class="active" data-spy="home">ホーム</a>
-  <a href="#" data-target="home" data-anchor="philosophy" data-spy="philosophy">理念</a>
   <a href="#" data-target="business">事業内容</a>
   <div class="mobile-nav-sub">
     <a href="#" data-target="business" data-anchor="01">高齢者デイ×ジム</a>
@@ -1305,16 +1279,6 @@ p{ margin:0; }
     </div>
   </div>
   <div class="scroll-cue"><span>SCROLL</span><span class="line"></span></div>
-</section>
-<section class="mission" id="philosophy">
-  <div class="container">
-    <div class="eyebrow reveal">Mission</div>
-    <h2 class="reveal reveal-d1">
-      <span class="mark">フィットネス</span>を通じて<br>
-      人生を豊かにする人を増やし、<br>
-      共に<span class="mark2">喜び</span>や<span class="mark2">幸せ</span>を分かち合える世界をつくる。
-    </h2>
-  </div>
 </section>
 <section class="lead-block">
   <div class="container">
@@ -1880,7 +1844,6 @@ p{ margin:0; }
         <h5>MENU</h5>
         <ul>
           <li><a href="#" data-target="home">ホーム</a></li>
-          <li><a href="#" data-target="home" data-anchor="philosophy">理念</a></li>
           <li><a href="#" data-target="business">事業内容</a></li>
           <li><a href="#" data-target="home" data-anchor="testimonials">実績</a></li>
           <li><a href="#" data-target="about">代表紹介</a></li>
@@ -1988,7 +1951,7 @@ document.addEventListener('DOMContentLoaded', () => {
   if (yearEl) yearEl.textContent = new Date().getFullYear();
 
   // Scroll-spy: highlight the nav item matching the section in view (home page only)
-  const spySectionIds = ['philosophy', 'business', 'testimonials', 'news', 'info'];
+  const spySectionIds = ['business', 'testimonials', 'news', 'info'];
   const spySections = spySectionIds
     .map(id => document.getElementById(id))
     .filter(Boolean);
