@@ -364,12 +364,26 @@ p{ margin:0; }
   top: 10%;
   right: 12%;
 }
-.hero-portrait img{
+.hero-portrait .hero-photos{
   position:relative;
-  max-height: 640px;
-  width:auto;
-  object-fit:contain;
+  width: 420px;
+  max-width: 100%;
+  aspect-ratio: 4 / 5;
+  border-radius: 18px;
+  overflow:hidden;
   filter: drop-shadow(0 30px 60px rgba(0,0,0,0.55));
+}
+.hero-portrait .hero-photos img{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  opacity:0;
+  transition: opacity 1.4s ease;
+}
+.hero-portrait .hero-photos img.is-active{
+  opacity:1;
 }
 .hero-portrait .tag{
   position:absolute;
@@ -1153,7 +1167,7 @@ p{ margin:0; }
   .header-cta .btn-outline{ display:none; }
   .hero-grid{ grid-template-columns:1fr; }
   .hero-portrait{ order:-1; margin-top: 20px; height:auto; }
-  .hero-portrait img{ max-height: 420px; }
+  .hero-portrait .hero-photos{ width: 260px; }
   .hero{ min-height:auto; padding-bottom:80px; }
   .biz-grid{ grid-template-columns:1fr; }
   .results-grid{ grid-template-columns:1fr; }
@@ -1279,7 +1293,11 @@ p{ margin:0; }
     </div>
     <div class="hero-portrait reveal reveal-d2">
       <span class="ring"></span>
-      <img src="photos/kyota-portrait.jpg" alt="田口恭大">
+      <div class="hero-photos" id="heroPhotos">
+        <img src="photos/kyota-portrait.jpg" alt="田口恭大" class="is-active">
+        <img src="photos/hero-pt.jpg" alt="出張パーソナルトレーニングの様子">
+        <img src="photos/hero-online.jpg" alt="オンラインフィットネスの様子">
+      </div>
       <div class="tag">
         <b>15年</b>
         <p>のアスリート経験を持つ<br>パーソナルトレーナー</p>
@@ -2189,6 +2207,22 @@ document.addEventListener('DOMContentLoaded', () => {
     wrap.appendChild(btn);
     list.parentNode.insertBefore(wrap, list.nextSibling);
   });
+})();
+</script>
+
+<script>
+// Hero photo crossfade rotation
+(function () {
+  var wrap = document.getElementById('heroPhotos');
+  if (!wrap) return;
+  var imgs = wrap.querySelectorAll('img');
+  if (imgs.length < 2) return;
+  var i = 0;
+  setInterval(function () {
+    imgs[i].classList.remove('is-active');
+    i = (i + 1) % imgs.length;
+    imgs[i].classList.add('is-active');
+  }, 4000);
 })();
 </script>
 
