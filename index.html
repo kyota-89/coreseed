@@ -279,7 +279,7 @@ p{ margin:0; }
 }
 .hero-grid{
   display:grid;
-  grid-template-columns: 1.1fr .9fr;
+  grid-template-columns: 1fr 1.1fr;
   gap: 40px;
   align-items:center;
   position:relative;
@@ -339,57 +339,50 @@ p{ margin:0; }
   color: var(--gold);
 }
 
-.hero-portrait{
+.hero-duo{
   position:relative;
-  display:flex;
-  justify-content:center;
-  align-items:center;
-  height: 100%;
+  width:100%;
+  height: clamp(420px, 36vw, 560px);
 }
-.hero-visual{
-  position:relative;
-  width: 100%;
-  max-width: 560px;
-}
-.hero-visual::before{
-  content:"";
+.hero-duo .blob{
   position:absolute;
-  width:150px; height:150px;
-  right: -8%;
-  top: -16%;
   border-radius:50%;
-  background: radial-gradient(circle, rgba(193,105,74,0.25), transparent 70%);
-  filter: blur(6px);
+  filter: blur(40px);
   z-index:0;
+  opacity:.6;
+  pointer-events:none;
 }
-.hero-visual .ring{
+.hero-duo .blob-a{ width:260px; height:260px; top:-54px; right:30px; background: radial-gradient(circle, rgba(224,163,94,0.55), transparent 72%); }
+.hero-duo .blob-b{ width:220px; height:220px; bottom:-50px; left:30px; background: radial-gradient(circle, rgba(193,105,74,0.5), transparent 72%); }
+.hero-duo .blob-c{ width:170px; height:170px; top:38%; left:-60px; background: radial-gradient(circle, rgba(246,224,195,0.75), transparent 72%); }
+.hero-frame{
   position:absolute;
-  width: 84px; height:84px;
-  border:1px solid rgba(193,105,74,0.4);
-  border-radius:50%;
-  bottom: -12%;
-  left: -7%;
-  z-index:0;
+  border-radius: 28px;
+  -webkit-mask-image: radial-gradient(ellipse at center, black 66%, transparent 100%);
+  mask-image: radial-gradient(ellipse at center, black 66%, transparent 100%);
 }
-.hero-portrait .hero-photos{
-  position:relative;
-  z-index:1;
-  width: 100%;
+.hero-frame.frame-a{
+  top:0; right:0;
+  width:66%;
   aspect-ratio: 4 / 3;
-  border-radius: 18px;
-  overflow:hidden;
-  filter: drop-shadow(0 30px 60px rgba(0,0,0,0.45));
+  z-index:1;
 }
-.hero-portrait .hero-photos .slide{
+.hero-frame.frame-b{
+  bottom:0; left:0;
+  width:50%;
+  aspect-ratio: 4 / 3;
+  z-index:2;
+}
+.hero-frame .slide{
   position:absolute;
   inset:0;
   opacity:0;
   transition: opacity 1.4s ease;
 }
-.hero-portrait .hero-photos .slide.is-active{
+.hero-frame .slide.is-active{
   opacity:1;
 }
-.hero-portrait .hero-photos .slide .bg{
+.hero-frame .slide .bg{
   position:absolute;
   inset:-24px;
   background-size:cover;
@@ -397,7 +390,7 @@ p{ margin:0; }
   filter: blur(28px) saturate(1.15) brightness(0.9);
   transform: scale(1.1);
 }
-.hero-portrait .hero-photos .slide img{
+.hero-frame .slide img{
   position:relative;
   z-index:1;
   display:block;
@@ -1148,7 +1141,9 @@ p{ margin:0; }
   .nav-toggle{ display:block; }
   .header-cta .btn-outline{ display:none; }
   .hero-grid{ grid-template-columns:1fr; }
-  .hero-portrait{ order:-1; margin-top: 20px; height:auto; }
+  .hero-duo{ order:-1; margin-top: 10px; height: 340px; }
+  .hero-frame.frame-a{ width:86%; }
+  .hero-frame.frame-b{ width:62%; }
   .hero{ min-height:auto; padding-bottom:80px; }
   .biz-grid{ grid-template-columns:1fr; }
   .results-grid{ grid-template-columns:1fr; }
@@ -1270,10 +1265,11 @@ p{ margin:0; }
         <a href="#" data-target="contact" class="btn btn-outline">無料相談を申し込む</a>
       </div>
     </div>
-    <div class="hero-portrait reveal reveal-d2">
-      <div class="hero-visual">
-      <span class="ring"></span>
-      <div class="hero-photos" id="heroPhotos">
+    <div class="hero-duo reveal reveal-d2">
+      <span class="blob blob-a"></span>
+      <span class="blob blob-b"></span>
+      <span class="blob blob-c"></span>
+      <div class="hero-frame frame-a" id="heroFrameA">
         <div class="slide is-active">
           <div class="bg" style="background-image:url('photos/hero-pt.jpg')"></div>
           <img src="photos/hero-pt.jpg" alt="出張パーソナルトレーニングの様子">
@@ -1299,6 +1295,31 @@ p{ margin:0; }
           <img src="photos/hero-gym.jpg" alt="ジムスペースの様子">
         </div>
       </div>
+      <div class="hero-frame frame-b" id="heroFrameB">
+        <div class="slide">
+          <div class="bg" style="background-image:url('photos/hero-pt.jpg')"></div>
+          <img src="photos/hero-pt.jpg" alt="出張パーソナルトレーニングの様子">
+        </div>
+        <div class="slide">
+          <div class="bg" style="background-image:url('photos/hero-online.jpg')"></div>
+          <img src="photos/hero-online.jpg" alt="オンラインフィットネスの様子">
+        </div>
+        <div class="slide">
+          <div class="bg" style="background-image:url('photos/hero-wellness.jpg')"></div>
+          <img src="photos/hero-wellness.jpg" alt="オンラインウェルネス（個別相談）の様子">
+        </div>
+        <div class="slide is-active">
+          <div class="bg" style="background-image:url('photos/hero-fukushi.jpg')"></div>
+          <img src="photos/hero-fukushi.jpg" alt="福祉×フィットネス構想（高齢者向けデイサービス×ジム）">
+        </div>
+        <div class="slide">
+          <div class="bg" style="background-image:url('photos/hero-results.jpg')"></div>
+          <img src="photos/hero-results.jpg" alt="トレーニングの成果・継続の様子">
+        </div>
+        <div class="slide">
+          <div class="bg" style="background-image:url('photos/hero-gym.jpg')"></div>
+          <img src="photos/hero-gym.jpg" alt="ジムスペースの様子">
+        </div>
       </div>
     </div>
   </div>
@@ -2205,16 +2226,23 @@ document.addEventListener('DOMContentLoaded', () => {
 <script>
 // Hero photo crossfade rotation
 (function () {
-  var wrap = document.getElementById('heroPhotos');
-  if (!wrap) return;
-  var slides = wrap.querySelectorAll('.slide');
-  if (slides.length < 2) return;
-  var i = 0;
-  setInterval(function () {
-    slides[i].classList.remove('is-active');
-    i = (i + 1) % slides.length;
-    slides[i].classList.add('is-active');
-  }, 4000);
+  function rotateFrame(frameId, startIndex, startDelay) {
+    var wrap = document.getElementById(frameId);
+    if (!wrap) return;
+    var slides = wrap.querySelectorAll('.slide');
+    if (slides.length < 2) return;
+    var i = startIndex % slides.length;
+    function tick() {
+      slides[i].classList.remove('is-active');
+      i = (i + 1) % slides.length;
+      slides[i].classList.add('is-active');
+    }
+    setTimeout(function () {
+      setInterval(tick, 4000);
+    }, startDelay);
+  }
+  rotateFrame('heroFrameA', 0, 0);
+  rotateFrame('heroFrameB', 3, 2000);
 })();
 </script>
 
